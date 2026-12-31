@@ -7,7 +7,7 @@ This repository contains the R code needed to run the Urban Climate Health Resil
 3. Open the main workflow script 02_codes/00_full_run.R and run from start to finish.
 
 ## Outputs
-Running the model will overwrite files in 01_data/02_interim and 01_data/03_final.
+Running the model will overwrite files in 01_data/02_interim, 01_data/03_final, and 03_exhibits.
 The outputs needed for the manuscript in-text numbers and exhibits are saved in 03_exhibits.
 
 ## Runtime and disk requirements

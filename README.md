@@ -11,4 +11,4 @@ Running the model will overwrite files in 01_data/02_interim, 01_data/03_final, 
 The outputs needed for the manuscript in-text numbers and exhibits are saved in 03_exhibits.
 
 ## Runtime and disk requirements
-The full workflow takes approximately 5 to 16 days to run on a desktop PC with normal computing power. Saving the raw data to files requires approximately 105GB of available disk space; running the model generates another 41GB in data.
+The full workflow takes approximately 7 to 24 days to run on a desktop PC, depending on computing power. Saving the raw data to files requires approximately 105GB of available disk space; running the model generates another 41GB in data.

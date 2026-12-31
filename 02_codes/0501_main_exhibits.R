@@ -414,11 +414,36 @@ mortality <- imap_dfr(health_draws, function(data, climate){
 if(nrow(mortality) != draws_choice || anyNA(mortality)) stop("Incomplete paired mortality estimates.")
 
 
+
+#5.5: Compare additive and multiplicative attribution at IHME reporting locations
+
+#Calculate the overlap by cause before summing across urban and non-urban populations
+overlap_numbers <- map_dfr(c("baseline", comparison_scenarios), function(climate){
+  baseline <- climate == "baseline"
+  folder <- if(baseline) file.path(path$health, "baseline") else get_paths(climate)$health_future
+  years <- if(baseline) max(years_baseline) else years_projection
+  totals <- readRDS(file.path(folder, if(baseline) "health.rds" else "health_anchored.rds")) %>%
+    select(ihme_loc_id, cause_id, measure, year, total = value)
+  readRDS(file.path(folder, "health_by_risk.rds")) %>%
+    filter(year %in% years) %>%
+    pivot_wider(id_cols = c(ihme_loc_id, cause_id, measure, year), names_from = risk,
+                values_from = value, values_fill = 0) %>%
+    left_join(totals, by = c("ihme_loc_id", "cause_id", "measure", "year"), relationship = "one-to-one") %>%
+    mutate(overlap = if_else(total > 0, air_pollution * heat / total, 0)) %>%
+    group_by(year, measure) %>%
+    summarise(value = 100 * sum(overlap) / sum(air_pollution + heat), .groups = "drop") %>%
+    transmute(variable = paste("ihme_attribution_reduction_pct", measure, climate, year, sep = "_"), value)
+})
+
+
 #Save the figures cited in the main text
 paper_numbers <- bind_rows(enframe(air_numbers, name = "variable"), archetype_rates,
                            intervention_numbers, carbon_numbers,
                            tibble(variable = "annual_deaths_difference_ssp370_minus_ssp245_2050",
-                                  value = median(mortality$ssp370 - mortality$ssp245))) %>%
+                                  value = median(mortality$ssp370 - mortality$ssp245)),
+                           overlap_numbers,
+                           tibble(variable = paste0("ihme_attribution_reduction_pct_", c("min", "max")),
+                                  value = range(overlap_numbers$value))) %>%
   as.data.frame()
 if(any(!is.finite(paper_numbers$value))) stop("Missing manuscript estimates.")
 write.csv(paper_numbers, file.path(final_exhibits_dir, "paper_numbers.csv"), row.names = FALSE)

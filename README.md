@@ -1,5 +1,5 @@
 # Urban Climate-Health Resilience
-This repository contains the R code needed to run the Urban Climate Health Resilience modelling workflow and reproduce the final outputs used for the manuscript in-text estimates and exhibits.
+This repository contains the R code needed to run the Urban Climate Health Resilience modelling workflow and reproduce the final outputs used for the manuscript in-text estimates and exhibits. Please note that the underlying data are not shared in the public version of this repository. They are available from the authors upon reasonable request.
 
 ## How to run the model
 1. Sync the full shared folder to your local computer, or copy the full folder to a local directory.
